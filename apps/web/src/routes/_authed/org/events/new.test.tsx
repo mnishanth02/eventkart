@@ -11,17 +11,16 @@ vi.mock("@tanstack/react-query", () => ({
 
 vi.mock("@tanstack/react-router", () => ({
 	createFileRoute: () => () => ({}),
-	Link: ({
-		children,
-		to,
-	}: React.PropsWithChildren<{ to: string }>) => <a href={to}>{children}</a>,
+	Link: ({ children, to }: React.PropsWithChildren<{ to: string }>) => (
+		<a href={to}>{children}</a>
+	),
 }));
 
 vi.mock("#/features/events/components/event-create-form", () => ({
 	EventCreateForm: () => <div>Create running event</div>,
 }));
 
-import { NewEventPage } from "./new";
+import { NewEventPage } from "#/features/events/components/new-event-page";
 
 type QueryKeyish =
 	| readonly unknown[]

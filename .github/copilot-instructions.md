@@ -1,6 +1,6 @@
 # EventKart — Copilot Instructions
 
-EventKart is a pnpm + Turborepo monorepo for an event ticketing platform. The frontend is a TanStack Start app (React 19, Vite), the backend is a Fastify v5 TypeScript API, and shared UI components live in `packages/ui`.
+EventKart is a pnpm + Turborepo monorepo for an event ticketing platform. The frontend is a TanStack Start app (React 19, Vite), the backend is a Fastify v5 TypeScript API.
 
 ## Scoped Instructions
 
@@ -13,7 +13,7 @@ This file covers **repo-wide** rules only.
 
 ## Planned Feature Workflow
 
-For feature implementation from `docs/impl-plan/` or `docs/v1-implementation-plan.md`, use the existing Anvil agent/autopilot workflow with the single prompt at `.github/prompts/eventkart-dev-workflow.prompt.md`.
+For feature implementation from `docs/impl-plan/`
 
 ## Package Boundaries
 
@@ -59,6 +59,21 @@ app. App-specific composites, domain logic, and route-aware components do
 `@repo/db`, or anything under `apps/web/src/features/` from inside
 `packages/ui`, stop — the file is in the wrong package.
 
+
+## Application Building Context
+
+Read the following files in order before implementing or making any architectural decision:
+
+1. `docs/product-plan.md` — product definition, goals, features, and scope, vission
+2. `docs/architecture.md` — system structure, boundaries and decisions
+3. `docs/design-system-v1.md` — theme, colors, typography, canvas design, and component conventions
+4. `docs/impl-plan/` — step-by-step implementation plan for each feature
+5. `progress.md` — current phase, completed work, open questions, and next steps
+
+Update `progress.md` after each meaningful implementation change.
+
+If implementation changes the architecture, scope, or standards documented in the context files, update the relevant file before continuing.
+
 ## Commands
 
 All commands run from the repo root with `pnpm`. Use `--filter` to target a workspace:
@@ -96,7 +111,6 @@ After making changes, run the relevant checks for affected workspace(s): `test`,
 
 - **pnpm only** — never use npm or yarn.
 - **Biome** is the linter and formatter for all TypeScript/JavaScript. Do not introduce ESLint or Prettier for code files. Formatter uses tabs and double quotes.
-- **Prettier** is used only for Markdown files (`pnpm format:docs`).
 - **Vitest** is the test runner. Do not introduce Jest.
 - **Tailwind v4** uses CSS-first configuration. There is no `tailwind.config.js` — do not create one.
 - **React Compiler** is enabled via the Vite babel plugin. Avoid manual `useMemo`/`useCallback` unless profiling shows the compiler is insufficient.
@@ -117,9 +131,3 @@ In `apps/web`, access env through `publicEnv` (client-safe `VITE_*` values) or `
 
 - **API tests**: Vitest + `app.inject()`. Use the `buildTestApp()` helper from `test/helpers/build-app.ts`. Always `app.close()` in `afterAll`. Test files live in `apps/api/test/`.
 - **Web tests**: Vitest + jsdom. Test files are colocated in `apps/web/src/` as `*.test.{ts,tsx}`.
-
-## Node and Package Versions
-
-- Node.js `>=22.12.0`
-- pnpm `10.33.2`
-- Fastify v5, Zod v4, React 19, TanStack Start RC (pin exact versions)
