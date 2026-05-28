@@ -346,15 +346,8 @@ describe("deleteOrganizerAccount", () => {
 
 	it("second call returns NotFoundError (organizer already has deletedAt set)", async () => {
 		const { db } = createMockDb([
-			// Organizer has deletedAt (or not found)
-			[
-				{
-					id: TEST_ORGANIZER_ID,
-					slug: "test-org",
-					razorpayAccountId: null,
-					deletedAt: new Date(),
-				},
-			],
+			// The query filters with isNull(deletedAt), so a deleted organizer returns empty
+			[],
 		]);
 
 		await expect(

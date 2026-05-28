@@ -1,6 +1,6 @@
 # EventKart — Copilot Instructions
 
-EventKart is a pnpm + Turborepo monorepo for an event ticketing platform. The frontend is a TanStack Start app (React 19, Vite), the backend is a Fastify v5 TypeScript API.
+EventKart is a pnpm + Turborepo monorepo for an event ticketing platform. The frontend is a TanStack Start app (React 19, Vite), the backend is a Fastify v5 TypeScript API, and shared UI components live in `packages/ui`.
 
 ## Scoped Instructions
 
@@ -13,7 +13,7 @@ This file covers **repo-wide** rules only.
 
 ## Planned Feature Workflow
 
-For feature implementation from `docs/impl-plan/`
+For feature implementation from `docs/impl-plan/` or `docs/v1-implementation-plan.md`, use the existing Anvil agent/autopilot workflow with the single prompt at `.github/prompts/eventkart-dev-workflow.prompt.md`.
 
 ## Package Boundaries
 
@@ -111,6 +111,7 @@ After making changes, run the relevant checks for affected workspace(s): `test`,
 
 - **pnpm only** — never use npm or yarn.
 - **Biome** is the linter and formatter for all TypeScript/JavaScript. Do not introduce ESLint or Prettier for code files. Formatter uses tabs and double quotes.
+- **Prettier** is used only for Markdown files (`pnpm format:docs`).
 - **Vitest** is the test runner. Do not introduce Jest.
 - **Tailwind v4** uses CSS-first configuration. There is no `tailwind.config.js` — do not create one.
 - **React Compiler** is enabled via the Vite babel plugin. Avoid manual `useMemo`/`useCallback` unless profiling shows the compiler is insufficient.

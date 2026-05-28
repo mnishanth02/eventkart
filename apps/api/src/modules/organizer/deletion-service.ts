@@ -1,4 +1,4 @@
-import { and, eq, isNull, sql, type Database } from "@repo/db";
+import { and, type Database, eq, isNull, sql } from "@repo/db";
 import {
 	eventImages,
 	events,
@@ -25,13 +25,13 @@ import {
 } from "../../lib/cache-stampede.js";
 import { emitEmailStub } from "../../lib/email-stub.js";
 import { NotFoundError } from "../../lib/errors.js";
+import { deleteRedisSession } from "../../lib/session.js";
 import type { StorageClient } from "../../lib/storage.js";
 import {
-	enqueueCdnPurge,
 	type CdnPurgePayload,
+	enqueueCdnPurge,
 } from "../../queues/cdn-purge.js";
 import { enqueueSitemapRegen } from "../../queues/sitemap-regen.js";
-import { deleteRedisSession } from "../../lib/session.js";
 
 // ─── Preview ────────────────────────────────────────────────────────────────
 
@@ -139,10 +139,10 @@ export async function deleteOrganizerAccount(
 				deletedAt: organizers.deletedAt,
 			})
 			.from(organizers)
-			.where(eq(organizers.userId, userId))
+			.where(and(eq(organizers.userId, userId), isNull(organizers.deletedAt)))
 			.for("update");
 
-		if (!organizer || organizer.deletedAt !== null) {
+		if (!organizer) {
 			throw new NotFoundError("Organizer profile not found or already deleted");
 		}
 

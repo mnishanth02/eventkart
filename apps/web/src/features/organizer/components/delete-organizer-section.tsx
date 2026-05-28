@@ -50,7 +50,7 @@ export function DeleteOrganizerSection() {
 		onError: () => {
 			toastRetry("Failed to delete account. Please try again.", {
 				onRetry: () => {
-					void deleteOrganizerAccount();
+					deleteMutation.mutate();
 				},
 			});
 		},

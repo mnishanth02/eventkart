@@ -393,6 +393,48 @@ describe("DeleteOrganizerSection", () => {
 		});
 	});
 
+	it("runs success cleanup when the retry action succeeds", async () => {
+		const { toastRetry } = await import("@/components/design-system");
+		vi.mocked(getOrganizerDeletionPreview).mockResolvedValue(defaultPreview);
+		vi.mocked(deleteOrganizerAccount)
+			.mockRejectedValueOnce(new Error("Network error"))
+			.mockResolvedValueOnce({
+				message: "Account deleted",
+				deletedEventCount: 1,
+				preservedEventCount: 3,
+			});
+
+		const { clearSpy } = renderComponent();
+		fireEvent.click(
+			screen.getByRole("button", { name: "Delete organizer account" }),
+		);
+
+		await waitFor(() => {
+			expect(screen.getByText(/Acme Events/)).toBeTruthy();
+		});
+
+		fireEvent.click(
+			screen.getByRole("button", { name: "Permanently delete" }),
+		);
+
+		await waitFor(() => {
+			expect(toastRetry).toHaveBeenCalledWith(
+				"Failed to delete account. Please try again.",
+				expect.objectContaining({ onRetry: expect.any(Function) }),
+			);
+		});
+
+		const retryOptions = vi.mocked(toastRetry).mock.calls.at(-1)?.[1];
+		retryOptions?.onRetry();
+
+		await waitFor(() => {
+			expect(clearSpy).toHaveBeenCalled();
+		});
+		expect(mockClearSession).toHaveBeenCalled();
+		expect(toast.success).toHaveBeenCalledWith("Organizer account deleted.");
+		expect(mockNavigate).toHaveBeenCalledWith({ to: "/", replace: true });
+	});
+
 	it("shows Deleting... text and disables button while mutation is pending", async () => {
 		let resolveDelete!: (value: {
 			message: string;
