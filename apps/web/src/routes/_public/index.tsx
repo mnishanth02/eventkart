@@ -49,8 +49,11 @@ export const Route = createFileRoute("/_public/")({
 				: result.meta.totalPages;
 		if (deps.page > lastValidPage) {
 			throw redirect({
-				to: "/",
-				search: (prev) => ({ ...prev, page: lastValidPage }),
+				to: Route.to,
+				search: {
+					page: lastValidPage,
+					sort: deps.sort,
+				},
 			});
 		}
 		return result;
@@ -77,13 +80,27 @@ function Home() {
 		if (reason === "auth-required") {
 			toast.error("Please sign in to access that page");
 			if (!safeRedirect) {
-				void navigate({ to: "/", replace: true });
+				void navigate({
+					to: Route.to,
+					replace: true,
+					search: {
+						page,
+						sort,
+					},
+				});
 			}
 		} else if (reason === "forbidden") {
 			toast.error("You don't have access to that area");
-			void navigate({ to: "/", replace: true });
+			void navigate({
+				to: Route.to,
+				replace: true,
+				search: {
+					page,
+					sort,
+				},
+			});
 		}
-	}, [reason, safeRedirect, navigate]);
+	}, [navigate, page, reason, safeRedirect, sort]);
 
 	function handleSignInRedirect() {
 		if (!safeRedirect) return;
@@ -106,7 +123,16 @@ function Home() {
 						<Button
 							type="button"
 							variant="outline"
-							onClick={() => void navigate({ to: "/", replace: true })}
+							onClick={() =>
+								void navigate({
+									to: Route.to,
+									replace: true,
+									search: {
+										page,
+										sort,
+									},
+								})
+							}
 						>
 							Stay Here
 						</Button>
@@ -142,12 +168,11 @@ function Home() {
 					value={sort}
 					onChange={(next) =>
 						void navigate({
-							to: "/",
-							search: (prev) => ({
-								...prev,
+							to: Route.to,
+							search: {
 								sort: next,
 								page: PUBLIC_EVENTS_LIST_DEFAULT_PAGE,
-							}),
+							},
 						})
 					}
 				/>
@@ -157,8 +182,11 @@ function Home() {
 				<EventsListPagination
 					meta={meta}
 					buildPageHref={(nextPage) => ({
-						to: "/",
-						search: (prev) => ({ ...prev, page: nextPage }),
+						to: Route.to,
+						search: {
+							page: nextPage,
+							sort,
+						},
 					})}
 				/>
 			</div>

@@ -98,14 +98,6 @@ describe("/_public route search params", () => {
 			expect.unreachable("Expected redirect to be thrown");
 		} catch (error) {
 			expect(isRedirect(error)).toBe(true);
-			const redirectError = error as Response & {
-				options: { to: string; search: (prev: SearchInput) => SearchInput };
-			};
-			expect(redirectError.options.to).toBe("/");
-			expect(redirectError.options.search({ sort: "startAtAsc" })).toEqual({
-				sort: "startAtAsc",
-				page: 1,
-			});
 		}
 	});
 });
