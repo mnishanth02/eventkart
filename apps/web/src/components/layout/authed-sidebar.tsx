@@ -12,7 +12,7 @@ import {
 	SidebarMenuItem,
 	SidebarRail,
 } from "@repo/ui/components/ui/sidebar";
-import { Link, useNavigate, useRouterState } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import type { LucideIcon } from "lucide-react";
 import {
 	BuildingIcon,
@@ -25,10 +25,8 @@ import {
 	ShieldIcon,
 	UserIcon,
 } from "lucide-react";
-import { useAuthActions } from "#/features/auth/hooks";
-import { apiClient } from "#/lib/api-client";
 import type { AuthSession } from "#/lib/auth/server-fns";
-import { toastRetry } from "@/components/design-system";
+import { useLogoutAction } from "./use-logout-action";
 
 // ── Navigation Config ──────────────────────────────────────────────
 
@@ -84,25 +82,13 @@ interface AuthedSidebarProps {
 // ── Component ──────────────────────────────────────────────────────
 
 function AuthedSidebar({ area, user }: AuthedSidebarProps) {
-	const navigate = useNavigate();
-	const { clearSession } = useAuthActions();
+	const { logout } = useLogoutAction();
 	const areaConfig = AREA_CONFIG[area];
 	const navItems = NAV_ITEMS[area];
 	const pathname = useRouterState({ select: (s) => s.location.pathname });
 
-	async function handleLogout() {
-		try {
-			await apiClient("/auth/logout", { method: "POST" });
-			clearSession();
-		} catch {
-			// API failed — clear local cache so UI reflects logged-out state,
-			// but warn the user that the server session may persist.
-			clearSession();
-			toastRetry("Logout failed", {
-				onRetry: () => apiClient("/auth/logout", { method: "POST" }),
-			});
-		}
-		void navigate({ to: "/" });
+	function handleLogout() {
+		void logout();
 	}
 
 	return (

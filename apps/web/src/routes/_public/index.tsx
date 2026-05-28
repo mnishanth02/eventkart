@@ -10,7 +10,7 @@ import {
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { z } from "zod/v4";
-import { useRequireAuth } from "#/features/auth/hooks";
+import { usePublicAuth } from "#/components/layout/public-auth-context";
 import { setPublicEventCacheHeaders } from "#/features/event-detail/cache-headers";
 import { EventsListPagination } from "#/features/events-discovery/components/events-list-pagination";
 import { EventsListSortSelect } from "#/features/events-discovery/components/events-list-sort-select";
@@ -70,7 +70,7 @@ function Home() {
 	const { page, reason, redirect, sort } = Route.useSearch();
 	const { events, meta } = Route.useLoaderData();
 	const navigate = useNavigate();
-	const { requireAuth, loginDialog } = useRequireAuth();
+	const { requireAuth } = usePublicAuth();
 	const safeRedirect = getSafeRedirect(redirect);
 
 	useEffect(() => {
@@ -162,7 +162,6 @@ function Home() {
 					})}
 				/>
 			</div>
-			{loginDialog}
 		</div>
 	);
 }

@@ -11,8 +11,8 @@ vi.mock("@tanstack/react-router", () => ({
 	),
 }));
 
-import { SUPPORT_FIRST_RESPONSE_SLA_BUSINESS_DAYS } from "#/features/legal-pages/constants";
 import { LegalPageLayout } from "#/features/legal-pages/components/legal-page-layout";
+import { SUPPORT_FIRST_RESPONSE_SLA_BUSINESS_DAYS } from "#/features/legal-pages/constants";
 import { ContactContent } from "./contact";
 
 afterEach(() => {
