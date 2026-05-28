@@ -10,7 +10,7 @@ import {
 import { useEffect } from "react";
 import { toast } from "sonner";
 import { z } from "zod/v4";
-import { useRequireAuth } from "#/features/auth/hooks";
+import { usePublicAuth } from "#/components/layout/public-auth-context";
 import { setPublicEventCacheHeaders } from "#/features/event-detail/cache-headers";
 import { EventsListPagination } from "#/features/events-discovery/components/events-list-pagination";
 import { EventsListSortSelect } from "#/features/events-discovery/components/events-list-sort-select";
@@ -49,8 +49,11 @@ export const Route = createFileRoute("/_public/")({
 				: result.meta.totalPages;
 		if (deps.page > lastValidPage) {
 			throw redirect({
-				to: "/",
-				search: (prev) => ({ ...prev, page: lastValidPage }),
+				to: Route.to,
+				search: {
+					page: lastValidPage,
+					sort: deps.sort,
+				},
 			});
 		}
 		return result;
@@ -70,20 +73,34 @@ function Home() {
 	const { page, reason, redirect, sort } = Route.useSearch();
 	const { events, meta } = Route.useLoaderData();
 	const navigate = useNavigate();
-	const { requireAuth, loginDialog } = useRequireAuth();
+	const { requireAuth } = usePublicAuth();
 	const safeRedirect = getSafeRedirect(redirect);
 
 	useEffect(() => {
 		if (reason === "auth-required") {
 			toast.error("Please sign in to access that page");
 			if (!safeRedirect) {
-				void navigate({ to: "/", replace: true });
+				void navigate({
+					to: Route.to,
+					replace: true,
+					search: {
+						page,
+						sort,
+					},
+				});
 			}
 		} else if (reason === "forbidden") {
 			toast.error("You don't have access to that area");
-			void navigate({ to: "/", replace: true });
+			void navigate({
+				to: Route.to,
+				replace: true,
+				search: {
+					page,
+					sort,
+				},
+			});
 		}
-	}, [reason, safeRedirect, navigate]);
+	}, [navigate, page, reason, safeRedirect, sort]);
 
 	function handleSignInRedirect() {
 		if (!safeRedirect) return;
@@ -106,7 +123,16 @@ function Home() {
 						<Button
 							type="button"
 							variant="outline"
-							onClick={() => void navigate({ to: "/", replace: true })}
+							onClick={() =>
+								void navigate({
+									to: Route.to,
+									replace: true,
+									search: {
+										page,
+										sort,
+									},
+								})
+							}
 						>
 							Stay Here
 						</Button>
@@ -142,12 +168,11 @@ function Home() {
 					value={sort}
 					onChange={(next) =>
 						void navigate({
-							to: "/",
-							search: (prev) => ({
-								...prev,
+							to: Route.to,
+							search: {
 								sort: next,
 								page: PUBLIC_EVENTS_LIST_DEFAULT_PAGE,
-							}),
+							},
 						})
 					}
 				/>
@@ -157,12 +182,14 @@ function Home() {
 				<EventsListPagination
 					meta={meta}
 					buildPageHref={(nextPage) => ({
-						to: "/",
-						search: (prev) => ({ ...prev, page: nextPage }),
+						to: Route.to,
+						search: {
+							page: nextPage,
+							sort,
+						},
 					})}
 				/>
 			</div>
-			{loginDialog}
 		</div>
 	);
 }

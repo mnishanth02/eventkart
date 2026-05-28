@@ -13,7 +13,9 @@ export interface EventsListPaginationProps {
 	meta: OffsetPaginationMeta;
 	buildPageHref: (page: number) => {
 		to: string;
-		search: (prev: Record<string, unknown>) => Record<string, unknown>;
+		search:
+			| Record<string, unknown>
+			| ((prev: Record<string, unknown>) => Record<string, unknown>);
 	};
 }
 

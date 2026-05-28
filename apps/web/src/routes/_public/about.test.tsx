@@ -12,12 +12,13 @@ vi.mock("@tanstack/react-router", () => ({
 }));
 
 vi.mock("#/features/legal-pages/cache-headers", () => ({
-	LEGAL_PAGE_CACHE_CONTROL: "public, s-maxage=3600, stale-while-revalidate=86400",
+	LEGAL_PAGE_CACHE_CONTROL:
+		"public, s-maxage=3600, stale-while-revalidate=86400",
 	setLegalPageCacheHeaders: vi.fn(async () => {}),
 }));
 
-import { AboutContent } from "./about";
 import { LegalPageLayout } from "#/features/legal-pages/components/legal-page-layout";
+import { AboutContent } from "./about";
 
 afterEach(() => {
 	cleanup();
@@ -34,7 +35,10 @@ function renderAboutPage() {
 describe("AboutPage (I-2.5.4)", () => {
 	it("renders the H1 'About EventKart'", () => {
 		renderAboutPage();
-		const h1 = screen.getByRole("heading", { level: 1, name: "About EventKart" });
+		const h1 = screen.getByRole("heading", {
+			level: 1,
+			name: "About EventKart",
+		});
 		expect(h1).toBeDefined();
 	});
 

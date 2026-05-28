@@ -1,5 +1,4 @@
-import { Link } from "@tanstack/react-router";
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	LEGAL_PAGE_CACHE_CONTROL,
 	setLegalPageCacheHeaders,
@@ -78,23 +77,23 @@ export function AboutContent() {
 				through verification, and grow repeatable event businesses.
 			</p>
 			<p>
-				Help fitness participants in India discover trustworthy events,
-				register and pay in one seamless flow, receive instant confirmation,
-				and gradually build a reusable event identity.
+				Help fitness participants in India discover trustworthy events, register
+				and pay in one seamless flow, receive instant confirmation, and
+				gradually build a reusable event identity.
 			</p>
 
 			<h2>What EventKart is</h2>
 			<p>
-				EventKart is the organizer operating system for fitness events in
-				India &mdash; starting with unified registration, payments, and
-				event-day operations, with public discovery and participant identity
-				compounding over time.
+				EventKart is the organizer operating system for fitness events in India
+				&mdash; starting with unified registration, payments, and event-day
+				operations, with public discovery and participant identity compounding
+				over time.
 			</p>
 			<p>
 				For Indian fitness event organizers still running on Google Forms,
 				payment links, WhatsApp, and spreadsheets, EventKart is the organizer
-				system of record for paid fitness events. Unlike generic ticketing
-				tools or broad event portals, EventKart unifies registration, payment,
+				system of record for paid fitness events. Unlike generic ticketing tools
+				or broad event portals, EventKart unifies registration, payment,
 				participant management, and event-day check-in in one India-first
 				workflow, while using public event pages to support discovery and
 				distribution.
@@ -108,15 +107,15 @@ export function AboutContent() {
 				one to ten events a month, hosts fifty to two thousand participants per
 				event, and is currently stitching together Google Forms, Razorpay,
 				WhatsApp, and Excel. We are built for running clubs, boutique endurance
-				brands, and active lifestyle communities ready to leave the
-				payment-link era behind.
+				brands, and active lifestyle communities ready to leave the payment-link
+				era behind.
 			</p>
 			<h3>Participants</h3>
 			<p>
 				Participants are the end users of the booking flow and our long-term
 				retention layer. They want trustworthy event information, one-step
-				registration and payment, instant confirmation, a saved profile they
-				do not re-enter every time, and confidence that the organizer is
+				registration and payment, instant confirmation, a saved profile they do
+				not re-enter every time, and confidence that the organizer is
 				legitimate. EventKart is designed so every paid registration leaves
 				behind a reusable identity instead of another lost form submission.
 			</p>
@@ -125,35 +124,35 @@ export function AboutContent() {
 			<p>
 				We are starting in Coimbatore, with single-day paid running events,
 				because density compounds faster than reach. When organizers and
-				participants meet inside one city first, every new event makes the
-				next event easier to fill, and every completed booking makes the next
+				participants meet inside one city first, every new event makes the next
+				event easier to fill, and every completed booking makes the next
 				registration faster.
 			</p>
 			<p>
 				Our density target for Coimbatore is to grow from a handful of
 				organizers and ten-plus events in the first two months to fifteen-plus
 				active organizers and thirty-plus events by month six. Crossing that
-				threshold &mdash; not a vanity launch date &mdash; is what tells us
-				the model is working.
+				threshold &mdash; not a vanity launch date &mdash; is what tells us the
+				model is working.
 			</p>
 			<p>
 				We will only expand to the next city after Coimbatore clears the bar:
-				fifteen-plus active organizers, at least three of them having run
-				three or more events on EventKart, demonstrated conversion improvement
-				versus the old Google-Form-plus-payment-link flow, and split payout
-				operations stable in production. Trust before territory.
+				fifteen-plus active organizers, at least three of them having run three
+				or more events on EventKart, demonstrated conversion improvement versus
+				the old Google-Form-plus-payment-link flow, and split payout operations
+				stable in production. Trust before territory.
 			</p>
 
 			<h2>From the team</h2>
 			{/* TODO: ops can replace this with a personalized founder note once leadership chooses the voice. */}
 			<p>
 				EventKart was built because we kept seeing the same gap in Indian
-				fitness events &mdash; organizers running on Google Forms and
-				WhatsApp, participants chasing reconciliation receipts, and no place
-				to build a real running history. We are starting small, with one city
-				and one event type, because trust compounds slower than software and
-				we would rather earn it event by event. If you are a Coimbatore
-				organizer or runner, we would love to hear from you &mdash;{" "}
+				fitness events &mdash; organizers running on Google Forms and WhatsApp,
+				participants chasing reconciliation receipts, and no place to build a
+				real running history. We are starting small, with one city and one event
+				type, because trust compounds slower than software and we would rather
+				earn it event by event. If you are a Coimbatore organizer or runner, we
+				would love to hear from you &mdash;{" "}
 				<Link to="/contact">get in touch</Link>.
 			</p>
 

@@ -11,7 +11,8 @@ import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { z } from "zod/v4";
-import { useAuth, useAuthActions, useRequireAuth } from "#/features/auth/hooks";
+import { usePublicAuth } from "#/components/layout/public-auth-context";
+import { useAuth, useAuthActions } from "#/features/auth/hooks";
 import { ApiClientError, apiClient } from "#/lib/api-client";
 import { toastRetry } from "@/components/design-system";
 
@@ -43,7 +44,7 @@ function VerifyEmailPage() {
 	const navigate = useNavigate();
 	const { isAuthenticated, isLoading } = useAuth();
 	const { invalidateSession } = useAuthActions();
-	const { requireAuth, loginDialog } = useRequireAuth();
+	const { requireAuth } = usePublicAuth();
 	const attemptedRef = useRef(false);
 
 	const mutation = useMutation({
@@ -107,17 +108,14 @@ function VerifyEmailPage() {
 
 	if (!isLoading && !isAuthenticated) {
 		return (
-			<>
-				<CenteredCard
-					title="Sign in to verify your email"
-					description="For your security, sign in with the phone number you used for EventKart before we apply this organizer email verification."
-				>
-					<Button type="button" onClick={handleSignInAndVerify}>
-						Sign In & Verify Email
-					</Button>
-				</CenteredCard>
-				{loginDialog}
-			</>
+			<CenteredCard
+				title="Sign in to verify your email"
+				description="For your security, sign in with the phone number you used for EventKart before we apply this organizer email verification."
+			>
+				<Button type="button" onClick={handleSignInAndVerify}>
+					Sign In & Verify Email
+				</Button>
+			</CenteredCard>
 		);
 	}
 

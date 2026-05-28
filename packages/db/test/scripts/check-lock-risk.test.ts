@@ -61,6 +61,14 @@ describe("analyzeMigrationSQL", () => {
 		expect(findings).toEqual([]);
 	});
 
+	it("allows explicitly acknowledged lock-risk findings", () => {
+		const sql = `-- lock-risk: allow index-not-concurrent — Drizzle migrator wraps migrations in a transaction.
+CREATE INDEX "events_date_idx" ON "events" ("date");`;
+		const findings = analyzeMigrationSQL(sql, "0019_add_events_idx.sql");
+
+		expect(findings).toEqual([]);
+	});
+
 	it("detects ALTER COLUMN TYPE as WARNING", () => {
 		const sql = `ALTER TABLE "events" ALTER COLUMN "title" TYPE text;`;
 		const findings = analyzeMigrationSQL(sql, "0001_add_events.sql");

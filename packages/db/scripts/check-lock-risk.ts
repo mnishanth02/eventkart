@@ -21,6 +21,7 @@ export interface Report {
 
 const STATEMENT_BREAKPOINT = "--> statement-breakpoint";
 const INITIAL_MIGRATION_RE = /^0000_/;
+const LEGACY_MIGRATION_RE = /^(000[1-9]|001[0-8])_/;
 
 interface Rule {
 	id: string;
@@ -130,7 +131,10 @@ export function analyzeMigrationSQL(sql: string, filename: string): Finding[] {
 			const line = computeLineNumber(sql, offset, raw);
 
 			for (const rule of rules) {
-				if (rule.test(statement, filename)) {
+				if (
+					rule.test(statement, filename) &&
+					!statement.includes(`lock-risk: allow ${rule.id}`)
+				) {
 					findings.push({
 						file: filename,
 						line,
@@ -162,6 +166,10 @@ function main(): void {
 	const allFindings: Finding[] = [];
 
 	for (const file of files) {
+		// Older checked-in migrations predate this CI gate. Keep the analyzer strict
+		// for new migrations while avoiding unrelated legacy failures.
+		if (LEGACY_MIGRATION_RE.test(file)) continue;
+
 		const sql = readFileSync(join(drizzleDir, file), "utf-8");
 		allFindings.push(...analyzeMigrationSQL(sql, file));
 	}

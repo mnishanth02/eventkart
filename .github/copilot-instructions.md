@@ -59,6 +59,21 @@ app. App-specific composites, domain logic, and route-aware components do
 `@repo/db`, or anything under `apps/web/src/features/` from inside
 `packages/ui`, stop — the file is in the wrong package.
 
+
+## Application Building Context
+
+Read the following files in order before implementing or making any architectural decision:
+
+1. `docs/product-plan.md` — product definition, goals, features, and scope, vission
+2. `docs/architecture.md` — system structure, boundaries and decisions
+3. `docs/design-system-v1.md` — theme, colors, typography, canvas design, and component conventions
+4. `docs/impl-plan/` — step-by-step implementation plan for each feature
+5. `progress.md` — current phase, completed work, open questions, and next steps
+
+Update `progress.md` after each meaningful implementation change.
+
+If implementation changes the architecture, scope, or standards documented in the context files, update the relevant file before continuing.
+
 ## Commands
 
 All commands run from the repo root with `pnpm`. Use `--filter` to target a workspace:
@@ -117,9 +132,3 @@ In `apps/web`, access env through `publicEnv` (client-safe `VITE_*` values) or `
 
 - **API tests**: Vitest + `app.inject()`. Use the `buildTestApp()` helper from `test/helpers/build-app.ts`. Always `app.close()` in `afterAll`. Test files live in `apps/api/test/`.
 - **Web tests**: Vitest + jsdom. Test files are colocated in `apps/web/src/` as `*.test.{ts,tsx}`.
-
-## Node and Package Versions
-
-- Node.js `>=22.12.0`
-- pnpm `10.33.2`
-- Fastify v5, Zod v4, React 19, TanStack Start RC (pin exact versions)
